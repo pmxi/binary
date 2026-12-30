@@ -1,0 +1,57 @@
+/* Prints "Hello, world!" on a bare RISC-V computer.
+   Each instruction is shown the way the RISC-V manual writes it,
+   then as its 4 bytes in file order (lowest byte first). */
+
+// x5 = 0x10000000 (the serial port)
+// 00010000000000000000 00101 0110111
+10110111 00000010 00000000 00010000
+
+// x7 = address of this instruction
+// 00000000000000000000 00111 0010111
+10010111 00000011 00000000 00000000
+
+// x7 = x7 + 32 (now the address of the message)
+// 000000100000 00111 000 00111 0010011
+10010011 10000011 00000011 00000010
+
+// LOOP: x6 = the byte at address x7
+// 000000000000 00111 100 00110 0000011
+00000011 11000011 00000011 00000000
+
+// if x6 = 0, jump forward 16 bytes, to END
+// 0000000 00000 00110 000 10000 1100011
+01100011 00001000 00000011 00000000
+
+// send the byte in x6 to the serial port
+// 0000000 00110 00101 000 00000 0100011
+00100011 10000000 01100010 00000000
+
+// x7 = x7 + 1 (move to the next letter)
+// 000000000001 00111 000 00111 0010011
+10010011 10000011 00010011 00000000
+
+// jump back 16 bytes, to LOOP
+// 1 1111111000 1 11111111 00000 1101111
+01101111 11110000 00011111 11111111
+
+// END: jump to this same instruction forever
+// 00000000000000000000 00000 1101111
+01101111 00000000 00000000 00000000
+
+// ---- the message: plain text, so no reversing ----
+
+01001000  // H
+01100101  // e
+01101100  // l
+01101100  // l
+01101111  // o
+00101100  // ,
+00100000  // space
+01110111  // w
+01101111  // o
+01110010  // r
+01101100  // l
+01100100  // d
+00100001  // !
+00001010  // new line
+00000000  // zero, which marks the end

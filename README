@@ -1,0 +1,4 @@
+text1.bits is human-written.
+
+bits.py is a compiler to transform 0s and 1s written in plaintext into the corresponding file.
+It is LLM-authored. I intend to rewrite it myself later.

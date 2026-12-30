@@ -1,0 +1,12 @@
+// 0x50 P
+0101 0000
+// 0x61 a
+0110 0001
+// 0x72 r
+0111 0010
+// 0x61 a
+0110 0001
+// 0x73 s
+0111 0011
+// apparently a newline 0x0A is needed at end of valid text file
+0000 1010
