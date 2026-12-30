@@ -4,6 +4,8 @@ bits.py is an ad hoc compiler to transform 0s and 1s written in plaintext into t
 
 Executables are written for the RISC-V architecture. Assuming you are not using a RISC-V machine, you may install QEMU and use run.sh to execute a program. To quit, hold Ctrl and press A, let go of both, then press X on its own. You should see "QEMU: Terminated".
 
+Computer Organization and Design by Patterson and Hennessy has been essential. I extensively studied the ARM edition for Purdue University's CS 250 "Computer Architecture" course. For this project, I referenced the newer RISC-V editions.
+
 Contrary to most of my repositories, the files in this repo are hand-written, with the current exception of the compiler. In short order, I will rewrite it myself.
 
 The principal remote for this repository is https://github.com/pmxi/binary.
